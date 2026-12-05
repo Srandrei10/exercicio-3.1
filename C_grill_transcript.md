@@ -8,6 +8,8 @@
 > do aluno, e estão coladas sem edição. Ninguém ligou para o 0800: a árvore da URA não foi
 > verificada.
 > As decisões estão consolidadas em `C_blueprint_asis.md`.
+> Nota: a entrevista foi feita sobre a primeira emissão da v3. A v3 publicada é uma reemissão
+> do Gemini, com a mesma estrutura de sete etapas; nela os fail points são 14, e não 13.
 
 ---
 

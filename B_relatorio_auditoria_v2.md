@@ -7,44 +7,46 @@
 > endereçada? (b) a v2 introduziu falhas novas? (c) o que continua aberto? Conferi as afirmações
 > novas nas fontes primárias, com acesso em 05/12/2026, e li a íntegra do documento MTE–Caixa.
 > **Identificadores desta auditoria:** **C** = correção que esta auditoria faz à própria auditoria
-> v1; **N** = falha nova ou não resolvida na v2. São **2 correções (C1–C2)**, **11 falhas
-> (N1–N11)** e as **7 pendências (P1–P7)**. A v3 deve citar esses identificadores em cada mudança.
+> v1; **N** = falha nova ou não resolvida na v2. São **2 correções (C1–C2)**, **8 falhas
+> (N1–N8)** e as **7 pendências (P1–P7)**: 17 itens. A v3 deve citar esses identificadores em
+> cada mudança.
 
 ## Veredito
 
 A v2 é uma revisão real: tratou os 27 itens pelo identificador, criou a etapa de pagamento, separou
-o caminho regular do desvio, recalibrou a gravidade e reabriu P1 e P2. Dos 20 achados da auditoria
-v1, **12 estão resolvidos e 8 parcialmente**. Restam três problemas de fundo:
+o caminho regular do desvio, recalibrou a gravidade, marcou como hipótese o que acontece dentro da
+ligação e reabriu P1 e P2. Dos 20 achados da auditoria v1, **19 estão resolvidos e 1
+parcialmente** (O4). Restam três problemas de fundo:
 
-1. **O único documento que descreve a relação MTE–Caixa foi citado sem ser lido** e com nome e
-   transcrição errados (N1). Lido, ele fecha parte de P3 e revela dois fail points de bastidor que
-   nenhuma versão tinha (N2, N3, N4).
-2. **As etapas 5 e 6 voltaram a afirmar como fato o que a URA e o atendente fazem** (N8).
-3. **A auditoria v1 e a v2 trataram como vigente um decreto revogado** (C1).
+1. **O único documento que descreve a relação MTE–Caixa foi citado sem ser lido** e com nome
+   errado (N1). Lido, ele fecha parte de P3 e revela dois fail points de bastidor que nenhuma
+   versão tinha (N2, N3, N4).
+2. **A auditoria v1 e a v2 trataram como vigente um decreto revogado** (C1).
+3. **A correção da v2 trouxe três afirmações novas sem fonte** (N5).
 
 ## 1. Conferência dos 20 achados da auditoria v1
 
 | Achado | Situação na v2 | Observação |
 |---|---|---|
 | F1 | Resolvido | Linha da Lei 8.019 retirada. |
-| F2 | Parcial | Incisos certos, texto do inciso XI errado (N5). |
+| F2 | Resolvido | Incisos VI, XI e XIV conferem com a lei. |
 | F3 | Resolvido | Incisos IX, XIV e XVI conferem. |
-| F4 | Parcial | Artigo certo; transcrição alterada e parágrafo errado (N6). |
+| F4 | Resolvido | Art. 12, I, e parágrafo único. Ressalva na transcrição (N5). |
 | F5 | Resolvido | "Sete dias corridos" confere; o decreto, porém, foi revogado (C1). |
-| F6 | Parcial | Fontes dos fail points corrigidas; o texto da etapa 3 não (N7). |
-| L1 | Parcial | Menus retirados; a etapa 5 ainda descreve a URA como fato (N8). |
+| F6 | Resolvido | TCU citado só para o Empregador Web e o eSocial. Ressalva em N5. |
+| L1 | Resolvido | URA marcada como hipótese; ficam como fato o escopo e os horários. |
 | L2 | Resolvido | "Terceirizado" saiu; P2 reaberta. Há dado novo no contrato (N2). |
-| L3 | Parcial | Marcado como hipótese na matriz, mas afirmado na etapa 6 (N8). |
-| L4 | Parcial | Siglas retiradas; ficaram "OAuth" e outros detalhes sem fonte (N7). |
+| L3 | Resolvido | Consulta e fala do atendente marcadas como hipótese. |
+| L4 | Resolvido | Siglas e detalhes sem fonte retirados. |
 | L5 | Resolvido | Estrutura limitada ao Decreto 12.764; transcrição do art. 28 limpa. |
 | I1 | Resolvido | Art. 8º descrito como faculdade com anuência. |
 | I2 | Resolvido | Tese defendida e pendência aberta; a base mudou (C1). |
-| I3 | Resolvido | Escala de quatro níveis com critério. Ressalvas em N8 e N10. |
-| O1 | Parcial | Fonte usada, mas estendida além do que ela diz (N8). |
+| I3 | Resolvido | Escala de quatro níveis com critério. Ressalva em N7. |
+| O1 | Resolvido | Texto literal das perguntas frequentes. Ressalva em N5. |
 | O2 | Resolvido | Etapa 4 criada. |
-| O3 | Resolvido | Cinco fail points incluídos. Ressalvas em N9 e N10. |
-| O4 | Parcial | Documento citado sem leitura (N1; ver C2). |
-| B1 | Resolvido | Canal identificado em cada etapa. Ressalva em N11. |
+| O3 | Resolvido | Cinco fail points incluídos. Ressalvas em N6 e N7. |
+| O4 | Parcial | Documento citado sem leitura e com nome errado (N1; ver C2). |
+| B1 | Resolvido | Canal identificado em cada etapa. Ressalva em N8. |
 | B2 | Resolvido | Etapa 3 renomeada; desvio marcado. |
 
 ---
@@ -70,27 +72,27 @@ v1, **12 estão resolvidos e 8 parcialmente**. Restam três problemas de fundo:
   atendimento telefônico no objeto era ponto em aberto. Li a íntegra.
 - **Fonte:** é o **Termo de Contrato nº 07/2026**, entre a União (MTE) e a Caixa, processo SEI
   19965.202436/2025-28, assinado em 16/04/2026, com vigência de cinco anos, por inexigibilidade
-  de licitação nº 05/2026, com o Termo de Referência anexo.
+  de licitação nº 05/2026, com o Termo de Referência (TR) anexo.
 - O objeto (cláusula 1.1) é a "contratação de serviços para a operacionalização dos pagamentos do
   benefício Seguro-Desemprego". Há um único item remunerado: "Pagamento de Parcelas aos
   Beneficiários do Seguro Desemprego", 170.366.759 parcelas a R$ 2,25. As palavras "telefone" e
   "telefônico" não aparecem no documento, e o 0800 726 0207 não é citado.
+- **A v3 deve:** tratar o atendimento telefônico como fora do objeto do contrato.
 
 ---
 
 ## 3. Falhas novas ou não resolvidas na v2 (N)
 
-### N1 — "PCA 072026": nome errado e transcrição que não existe
-- **Trechos da v2:** "MTE — PCA 072026 [...] Item Contratual: 'Operacionalização dos pagamentos do
-  benefício Seguro-Desemprego pelo agente operador/pagador Caixa (170.366.759 parcelas a R$
-  2,25)'"; "Plano de Contratações Anual (PCA 072026)"; "Contrato MTE-Caixa (PCA 072026)".
+### N1 — "PCA 072026": nome errado (O4 parcial)
+- **Trechos da v2:** "Contrato MTE-Caixa (PCA 072026)", na matriz; "PCA 072026 [11]", no fail point
+  da etapa 6 e na P3; "Plano de Contratações Anual (PCA 072026)", nas fontes.
 - **Fonte:** o documento é o Termo de Contrato nº 07/2026 (C2), e não um plano de contratações. A
-  frase entre aspas não está nele; a v2 pôs aspas em um resumo da auditoria v1.
-- **A v3 deve:** corrigir o nome em todas as ocorrências e só usar aspas para texto lido.
+  v2 deduziu o nome do endereço do arquivo, sem abri-lo.
+- **A v3 deve:** corrigir o nome em todas as ocorrências.
 
 ### N2 — O contrato fecha parte de P3 e traz dado para P2
-- **Atendimento telefônico:** não é item do objeto nem é remunerado (C2). A v2 deixou isso "em
-  hipótese".
+- **Atendimento telefônico:** não é item do objeto nem é remunerado (C2). A v2 deixou "em hipótese
+  [...] se o contrato inclui suporte telefônico".
 - **Subcontratação (TR, 4.6.1.1):** "fica limitada aos serviços acessórios como exemplo, serviços
   jurídicos, cobrança, atendimento ao público, serviços de tecnologia da informação". Não prova
   que o 0800 é terceirizado, mas documenta que o atendimento ao público pode ser subcontratado.
@@ -109,8 +111,8 @@ v1, **12 estão resolvidos e 8 parcialmente**. Restam três problemas de fundo:
   primeiro nome e data de nascimento". "Caso haja incompatibilidade dos dados ou o CPF informado
   esteja nas situações 'CANCELADO POR MULTIPLICIDADE', 'NULA' OU 'CANCELADA DE OFÍCIO', as
   parcelas serão devolvidas ao Ministério."
-- **Efeito:** a v2 diz que todo bloqueio nasce no MTE. Há um segundo ponto, no bastidor da Caixa,
-  em que uma parcela já emitida deixa de ser paga, sem que o cidadão veja.
+- **Efeito:** na v2, todo bloqueio nasce no MTE. Há um segundo ponto, no bastidor da Caixa, em que
+  uma parcela já emitida deixa de ser paga, sem que o cidadão veja.
 - **A v3 deve:** incluir o fail point (etapa 4, backstage da Caixa, evidência: contrato).
 
 ### N4 — Fail point omitido: crédito em conta que o cidadão não indicou
@@ -122,57 +124,42 @@ v1, **12 estão resolvidos e 8 parcialmente**. Restam três problemas de fundo:
   de ligação ao 0800 que a Caixa, e não o MTE, consegue resolver (hipótese).
 - **A v3 deve:** incluir o fail point (etapa 4, suporte) e a evidência física correspondente.
 
-### N5 — Lei nº 13.460/2017, art. 5º, XI (F2 parcial)
-- **Trecho da v2:** "XI - simplificação dos procedimentos (...)".
-- **Fonte:** "XI - eliminação de formalidades e de exigências cujo custo econômico ou social seja
-  superior ao risco envolvido". "Simplificação dos procedimentos" não está no inciso.
+### N5 — Três afirmações novas sem fonte
+- **"prática frequente relatada por usuários"** (etapa 6), sobre o atendente mandar o trabalhador
+  à Central 158 ou ao Sine, e, no fail point da etapa 6, "atendentes estendem verbalmente o
+  encaminhamento ao 158/Sine (inferência)". Não há relato de usuário em nenhuma fonte da v2, e
+  inferência exige um fato de partida. É hipótese (P6).
+- **"Batimento automatizado de dados entre Empregador Web e eSocial (TCU [8])"** (backstage da
+  etapa 3). A notícia do TCU fala em dois sistemas paralelos e em inconsistências que causam
+  bloqueios; não descreve batimento.
+- **Parágrafo único do art. 12, entre aspas:** "O pagamento das parcelas subsequentes será
+  disponibilizado a cada intervalo [...]". O texto é "A disponibilização do valor das parcelas
+  subsequentes ocorrerá a cada intervalo de trinta dias, contados da emissão da parcela anterior".
+- **A v3 deve:** retirar a primeira, tirar do TCU a segunda e corrigir a terceira.
 
-### N6 — Res. 957, art. 12 (F4 parcial)
-- **Trechos da v2:** "'O pagamento da primeira parcela (...) será disponibilizado: I - trinta
-  dias [...]'"; "Res. 957, art. 12, § 1º", para o intervalo entre parcelas.
-- **Fonte:** o caput diz "A primeira parcela do seguro-desemprego [...] será disponibilizada ao
-  trabalhador". O art. 12 não tem §1º: tem parágrafo único ("a cada intervalo de trinta dias,
-  contados da emissão da parcela anterior").
+### N6 — Atendimento presencial: norma e canais
+- **Trechos da v2:** "depende exclusivamente de agendamento presencial" (fail point da etapa 2, com
+  Res. 957, art. 5º, §2º); na etapa 7, atendimento presencial no Sine com base no art. 5º, §2º;
+  "Liga para 158 (inferência)".
+- **Fonte:** o art. 5º, §2º, trata do **requerimento** presencial e não fala em agendamento. O
+  agendamento e a Central 158 vêm de outra fonte: o serviço no gov.br lista a plataforma FACILITA
+  "para agendar seu atendimento presencial" e o "Telefone 158" entre os canais. O **recurso**
+  presencial está no art. 27, §1º.
+- **A v3 deve:** não atribuir agendamento ao art. 5º, §2º, em nenhuma ocorrência; citar o gov.br
+  para a FACILITA e para a Central 158, e o art. 27, §1º, para o recurso presencial.
 
-### N7 — Etapa 3 e resíduos sem fonte (F6 e L4 parciais)
-- **Trechos da v2:** "batimento assíncrono MTE/Dataprev contra eSocial e CNIS", afirmado como
-  fato; fail point "Bloqueio automático cautelar [...] sem conciliação prévia", com evidência
-  "Auditoria"; "Plataforma Gov.br (OAuth)"; "guia impressa do Empregador Web com código"; status
-  "Em análise" ou "Notificado" no aplicativo; "TRCT homologado".
-- **Fonte:** a notícia do TCU diz que as inconsistências entre o Empregador Web e o eSocial
-  "acabam causando bloqueios no benefício, indeferimentos de solicitações e necessidade de
-  recursos". Não fala em CNIS, em bloqueio "cautelar" nem em "conciliação". A homologação da
-  rescisão deixou de ser obrigatória em 2017.
-- **A v3 deve:** limitar o fail point ao que o TCU diz e retirar ou marcar como hipótese o resto.
-
-### N8 — Etapas 5 e 6: URA e atendente descritos como fato (L1, L3 e O1 parciais)
-- **Trechos da v2:** "Interage com a URA eletrônica e solicita atendimento humano"; "O atendente da
-  Caixa verifica que a parcela não foi emitida em lote pelo MTE. Conforme FAQ oficial da Caixa,
-  orienta o trabalhador [...] (Central 158, aplicativo ou Sine)"; "protocolo anotado"; fail point
-  "Atendente da Caixa não resolve o bloqueio e orienta buscar canais do MTE", com evidência "Dado
-  Oficial".
-- **Fonte:** as perguntas frequentes são texto do site, não roteiro de atendimento, e indicam só
-  o "Aplicativo Carteira de Trabalho Digital ou Portal Gov.br". Não citam a Central 158 nem o Sine.
-- **A v3 deve:** separar o fato (a orientação publicada pela Caixa) da hipótese (o atendente
-  repete a orientação; há protocolo; há opção de falar com atendente).
-
-### N9 — Atendimento presencial: norma e canais
-- **Trechos da v2:** "depende exclusivamente de agendamento presencial" (Res. 957, art. 5º, §2º);
-  na etapa 7, recurso presencial com base no art. 5º, §2º.
-- **Fonte:** o art. 5º, §2º, não fala em agendamento. O serviço no gov.br lista, além do portal e
-  do aplicativo, a plataforma FACILITA para agendar atendimento presencial e o "Telefone 158". O
-  recurso presencial está no art. 27, §1º.
-
-### N10 — Parcela devolvida após 67 dias: gravidade
+### N7 — Parcela devolvida após 67 dias: gravidade
 - **Trecho da v2:** gravidade "Alta" para a devolução ao FAT.
 - **Fonte:** o art. 21, §2º, permite reemitir a parcela devolvida "a partir de solicitação do
   beneficiário [...] no prazo de até dois anos". A v2 omite a reemissão.
+- **A v3 deve:** citar a reemissão e rever a gravidade.
 
-### N11 — Etapa 3: evidência física contraditória
+### N8 — Etapa 3: evidência física contraditória
 - **Trecho da v2:** evidência física "Nenhuma (espera passiva)", com frontstage "Interface do App".
 - **Fonte:** o serviço no gov.br descreve a etapa "Acompanhar a liberação": "É possível verificar
   o valor e a quantidade de parcelas, bem como as datas de liberação do benefício". Essa tela é a
   evidência física da etapa.
+- **A v3 deve:** trocar "Nenhuma" pela tela de acompanhamento.
 
 ---
 
@@ -180,17 +167,17 @@ v1, **12 estão resolvidos e 8 parcialmente**. Restam três problemas de fundo:
 
 | ID | Situação após a auditoria v2 | Gatilho |
 |---|---|---|
-| P1 — árvore da URA | **Aberta.** Só validação por ligação resolveria; ninguém ligou. | N8 |
+| P1 — árvore da URA | **Aberta.** Só validação por ligação resolveria; ninguém ligou. | — |
 | P2 — vínculo do atendente | **Aberta**, com dado novo: o contrato admite subcontratar atendimento ao público. | N2 |
 | P3 — integração Caixa–MTE | **Parcial, mais estreita.** Fluxo de lotes e retorno documentados; atendimento telefônico fora do objeto. Segue aberto o que o atendente consulta. | C2, N2 |
 | P4 — volume e motivos das ligações | **Aberta.** | — |
 | P5 — unidades do MTE | **Parcial.** | — |
-| P6 — o que o 0800 informa | **Aberta.** Documentado só o acompanhamento da parcela. | N8 |
-| P7 — decreto do SAC e o 0800 | **Aberta**, sobre o Decreto 13.135/2026. | C1 |
+| P6 — o que o 0800 informa | **Aberta.** Documentado só o acompanhamento da parcela. | N5 |
+| P7 — decreto do SAC e o 0800 | **Aberta**, agora sobre o Decreto 13.135/2026. | C1 |
 
 ## 5. O que a v3 precisa entregar
 
-1. Abrir com um quadro que trate C1, C2, N1 a N11 e P1 a P7 pelo identificador, dizendo se foi (a)
+1. Abrir com um quadro que trate C1, C2, N1 a N8 e P1 a P7 pelo identificador, dizendo se foi (a)
    corrigido, (b) defendido ou (c) mantido em aberto, e onde.
 2. Citar o identificador em cada mudança no corpo do relatório.
 3. Caber em 27 mil caracteres.

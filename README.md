@@ -9,9 +9,10 @@ Continuação do exercício 2.1 (mapa de atores).
 
 **Assistentes usados:** assistente 1 = Gemini (Google); assistente 2 = Claude (Anthropic).
 
-- O Gemini foi usado pela API do Google AI Studio (modelos Gemini 3.8 Flash na Parte A, na v1 e
-  na v2; Gemini 3.6 Flash na v3 e na Parte C), com duas ferramentas de busca e de leitura de
+- O Gemini foi usado pela API do Google AI Studio (Gemini 3.8 Flash na Parte A e na v1; Gemini 3.6
+  Flash na versão final da v2, na v3 e na Parte C), com duas ferramentas de busca e de leitura de
   páginas executadas localmente por um script. Não foi usado o modo Deep Research da interface web.
+- A v2 e a v3 publicadas são reemissões do próprio Gemini; o cabeçalho de cada arquivo diz por quê.
 - Os relatórios do Gemini estão colados sem edição.
 - O Claude escreveu as duas auditorias, conferindo as afirmações em fonte primária.
 - **Parte C:** a sessão `grill-me` foi conduzida pelo Claude, e **as perguntas foram respondidas
