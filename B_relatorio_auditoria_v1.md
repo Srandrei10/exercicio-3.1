@@ -1,428 +1,261 @@
 # B — Relatório de auditoria, versão 1 (exercício 3.1)
 
-> **Assistente 2 (auditor):** Claude (Anthropic), 04/12/2026.
-> **Objeto:** `B_relatorio_assistente_v1.md` (ChatGPT, pesquisa profunda, 04/12/2026).
-> **Método:** conferência das afirmações centrais da v1 nas fontes primárias (Planalto, Res. CODEFAT
-> nº 957/2022, TCU, Caixa, MTE e gov.br), com acesso em 04/12/2026. Cada achado tem um
-> identificador para que a v2 o trate pelo número:
-> **F** = erro factual; **L** = afirmação sem fonte ou lacuna de evidência; **I** = inferência
-> indevida; **O** = omissão; **B** = falha de método do blueprint; **P** = pendência.
-
----
+> **Assistente 2 (auditor):** Claude (Anthropic), 05/12/2026.
+> **Objeto:** `B_relatorio_assistente_v1.md` (Gemini, 05/12/2026).
+> **Método:** conferi as afirmações centrais da v1 nas fontes primárias (Planalto, Res. CODEFAT
+> nº 957/2022, TCU, Caixa e gov.br), com acesso em 05/12/2026. Cada achado tem um identificador
+> para a v2 tratá-lo pelo número: **F** = erro factual; **L** = afirmação sem fonte; **I** =
+> inferência indevida; **O** = omissão; **B** = falha de método do blueprint; **P** = pendência.
+> São **20 achados** (F1–F6, L1–L5, I1–I3, O1–O4, B1–B2) e **7 pendências** (P1–P7).
 
 ## Veredito
 
-A v1 serve como esqueleto da jornada, mas ainda não serve como base de um blueprint AS-IS.
-Há cinco problemas de fundo:
+A v1 acerta a estrutura (sete etapas, cinco camadas, três linhas) e várias transcrições da
+Res. 957. Ainda não serve de base para o blueprint AS-IS por quatro motivos:
 
-1. **Falta a ação central do cidadão.** A v1 diz que o trabalhador "acompanha passivamente"
-   enquanto o empregador requer. Quem solicita o benefício, no prazo de 7 a 120 dias, é o
-   trabalhador (I1).
-2. **O frontstage do 0800 foi inventado.** A v1 transcreve falas da URA ("pressione 1",
-   "pressione 9") e, na Parte VIII, admite que a árvore da URA não foi localizada (L2).
-3. **A matriz normativa tem seis citações erradas**, entre elas o art. 20 da Lei 7.998 como
-   "recurso ao CODEFAT em 60 dias" e o "Decreto 9.784/1999" (F2 a F5, F7).
-4. **Achados do TCU foram transferidos para um canal que o TCU não auditou.** O Acórdão
-   1.621/2026 trata do serviço digital do MTE, não do 0800 da Caixa (F8).
-5. **Não há nenhuma URL**, apesar de a v1 afirmar que "todas as citações" têm link (L1).
+1. **O trecho central do blueprint, a ligação ao 0800, foi preenchido sem fonte.** A v1 descreve o
+   que a URA pede e fala, o vínculo do atendente e as telas que ele consulta, e ainda declara as
+   pendências P2 e P3 "fechadas" (L1, L2, L3).
+2. **Quatro citações normativas estão erradas**, uma delas com um artigo de lei que não existe com
+   aquele texto (F1 a F4).
+3. **Achados do TCU foram estendidos à Caixa**, que a auditoria do TCU não examinou (F6).
+4. **A fonte oficial mais direta sobre o encaminhamento da Caixa para o MTE ficou de fora** (O1), e
+   a jornada não tem etapa de pagamento (O2).
 
-Prioridade para a v2: I1, L2, F2, F3, F4, F8 e O3.
+Prioridade para a v2: L1, L2, L3, F1, F6, O1 e O2.
+
+## O que conferi e está correto
+
+Res. 957: art. 8º (transcrição), art. 21 (67 dias), art. 27, §2º (120 dias para recorrer), art. 28,
+caput e §2º, art. 40, §1º, art. 41 (7º ao 120º dia), art. 64, §1º (Caixa como agente pagador),
+arts. 65 e 66. Lei 7.998, art. 15. Lei 9.784, art. 50, I. Decreto 12.764/2025, art. 25, II.
+Horários do 0800 726 0207 (URA 24 horas; atendimento humano de segunda a sexta, das 8h às 21h, e
+sábados, das 10h às 16h). Determinação do TCU ao MTE, com prazo de 180 dias.
 
 ---
 
 ## 1. Erros factuais (F)
 
-### F1 — Ministério errado e anacronismos
+### F1 — Lei nº 8.019/1990, art. 2º: a citação não existe
+- **Trecho da v1 (quadro 4.1):** "Compete à Caixa Econômica Federal - CEF o pagamento das despesas
+  relativas ao Programa de Seguro-Desemprego, cabendo-lhe a prestação de contas [...] ao CODEFAT."
+- **Fonte:** no texto do Planalto, o art. 2º da Lei 8.019 trata do repasse de pelo menos 28% da
+  arrecadação do PIS/Pasep ao BNDES. A expressão "Caixa Econômica" não aparece na lei.
+- **A v2 deve:** retirar a linha. A base da Caixa como pagadora é o art. 15 da Lei 7.998 com o
+  art. 64, §1º, da Res. 957, que a v1 já cita.
 
-- **Trechos da v1:** "O Ministério do Trabalho e Previdência (MTP) é gestor normativo";
-  "Cadeia de Valor do MTE (2019)"; "o site do MTP não explicita".
-- **Fontes:** a Lei nº 14.261/2021 criou o MTP; seus arts. 1º a 8º foram revogados pela MP nº
-  1.154/2023, convertida na Lei nº 14.600/2023, que reorganizou os ministérios com o Ministério
-  do Trabalho e Emprego. Em 2019 não havia MTE: a área do trabalho estava no Ministério da
-  Economia (Lei nº 13.844/2019).
-- **A v2 deve:** usar MTE em toda a jornada. "MTP" só cabe como nome histórico em normas de
-  2021–2022. A "Cadeia de Valor (2019)" precisa de fonte e do órgão correto, ou deve sair.
+### F2 — Lei nº 13.460/2017, art. 5º, IV e VI: transcrição errada
+- **Trecho da v1:** "IV - atuação integrada e coordenada dos órgãos e entidades (...) VI -
+  simplificação dos procedimentos e eliminação de formalidades e exigências [...]".
+- **Fonte:** o inciso IV é "adequação entre meios e fins, vedada a imposição de exigências,
+  obrigações, restrições e sanções não previstas na legislação"; o VI é "cumprimento de prazos e
+  normas procedimentais". A eliminação de formalidades está no inciso XI, e a linguagem simples, no
+  XIV. Não há inciso sobre "atuação integrada" no art. 5º.
+- **A v2 deve:** transcrever os incisos que realmente usa (VI, XI, XIV) com o texto da lei.
 
-### F2 — Lei 7.998/1990, art. 20, não trata de recurso
+### F3 — Lei nº 14.129/2021, art. 3º, III: transcrição errada
+- **Trecho da v1:** "III - a interoperabilidade de sistemas e a integração de bases de dados [...]".
+- **Fonte:** o inciso III trata da possibilidade de demandar e acessar serviços por meio digital,
+  sem solicitação presencial. A atuação integrada está no IX; a interoperabilidade, no XIV ("a
+  interoperabilidade de sistemas e a promoção de dados abertos"). O inciso XVI ("a permanência da
+  possibilidade de atendimento presencial") interessa ao trabalhador sem autonomia digital e ficou
+  de fora.
+- **A v2 deve:** corrigir os incisos e incluir o XVI.
 
-- **Trechos da v1:** "Lei 7.998/90 art.20 prevê recurso ao Conselho do FAT dentro de 60 dias"
-  (Parte VI); "Lei 7.998/1990 (art. 20 garante 60 dias para recursos)" (Parte IV, etapa 8);
-  "MTE/CODEFAT julgam recursos"; pergunta 14.
-- **Fonte:** o art. 20 atribui ao Ministério do Trabalho a Secretaria-Executiva do Codefat e as
-  tarefas técnico-administrativas do seguro-desemprego e do abono. Não fala em recurso nem em 60
-  dias. O recurso do trabalhador está no **art. 28 da Res. CODEFAT nº 957/2022**: julgamento em
-  **única instância pela Secretaria de Trabalho**. O Codefat não julga recurso individual.
-- **A v2 deve:** corrigir nas Partes IV, VI e VII e na pergunta 14, e transcrever o prazo de
-  interposição da Res. 957, se houver. Na falta, aplicar a Lei 9.784 como norma subsidiária
-  (ver F4).
+### F4 — Primeira parcela: artigos errados
+- **Trecho da v1 (quadro 4.3):** "Liberação da 1ª Parcela — a cada 30 dias a contar da data de
+  requerimento ou do lote de pagamento subsequente. Res. CODEFAT nº 957/2022, arts. 14 e 29".
+- **Fonte:** o art. 14 trata do prolongamento do benefício em calamidade; o art. 29, do pagamento
+  após recurso procedente. A regra está no **art. 12, I**: a primeira parcela é disponibilizada em
+  "trinta dias contados da data do requerimento do seguro-desemprego do trabalhador formal".
+- **A v2 deve:** citar o art. 12, I, e separar o prazo da primeira parcela do intervalo entre
+  parcelas.
 
-### F3 — Lei 7.998/1990, art. 11, e os artigos de elegibilidade
+### F5 — Decreto nº 11.034/2022: prazo de resposta
+- **Trecho da v1 (item 4.2):** "prazo de 7 dias úteis para resposta conclusiva".
+- **Fonte:** art. 13: "As demandas do consumidor serão respondidas no prazo de sete dias corridos".
+  Os prazos de 90 dias (gravação) e de dois anos (registro) da v1 conferem com o art. 12.
+- **A v2 deve:** corrigir para dias corridos.
 
-- **Trechos da v1:** "art. 11 (Lei) define valor e duração"; "art.2º e art.4º c/c MP 665/2014 …
-  Define elegibilidade"; "Lei 7.998/1990 (art.4, art.7: condições de elegibilidade)".
-- **Fonte:** o art. 11 lista as receitas do FAT. A **duração** está no art. 4º (3 a 5 meses, de
-  forma contínua ou alternada, por período aquisitivo, com duração definida pelo Codefat, na
-  redação da Lei nº 13.134/2015). O **valor** está no art. 5º (faixas salariais). Os
-  **requisitos** estão no art. 3º. A MP 665/2014 foi convertida na Lei nº 13.134/2015: citá-la
-  como fonte vigente é anacrônico.
-- **A v2 deve:** refazer essas linhas da matriz com os artigos corretos.
-
-### F4 — Lei 9.784/1999: nome, prazos e artigos errados
-
-- **Trechos da v1:** "prazo 5 dias para recurso prévio, 30 dias para decisão"; "O Decreto
-  9.784/1999 (art.49) dá 30 dias para decisão de recurso administrativo"; "arts.2º e 11 (direitos
-  do administrado)".
-- **Fonte:** é **Lei**, não decreto. O **art. 59** fixa **10 dias** para interpor recurso, salvo
-  disposição legal específica, e o **§1º**, **30 dias** para decidir, quando a lei não fixar
-  outro prazo. O art. 49 trata do prazo para decidir após a instrução, não do recurso. O direito
-  de recorrer está no art. 56. O art. 11 trata da irrenunciabilidade da competência. Pelo art. 69,
-  a Lei 9.784 só se aplica subsidiariamente a processos regidos por norma própria.
-- **A v2 deve:** citar primeiro a regra específica (Res. 957) e, só depois, a Lei 9.784 como
-  subsidiária, com os artigos corretos.
-
-### F5 — Portaria MTE nº 1.013/2015 não é base da relação MTE–Caixa
-
-- **Trechos da v1:** "Segundo Portaria MTE 1013/2015, a Caixa realiza os pagamentos obedecendo às
-  cláusulas do contrato com o MTE"; P3: "Portaria MTE 1013/2015 menciona 'cláusulas de
-  contrato'".
-- **Fonte:** a Portaria 1.013/2015 tratava da compensação pecuniária do Programa de Proteção ao
-  Emprego (PPE) e foi revogada pela Portaria MTP nº 671/2021. A base da Caixa como pagadora é o
-  **art. 15 da Lei 7.998** (pagamento pelos bancos oficiais federais) combinado com o **art. 64,
-  §1º, da Res. 957** (Caixa como agente pagador).
-- **A v2 deve:** remover a portaria e usar essa base.
-
-### F6 — Horário do 0800 726 0207
-
-- **Trecho da v1:** "seg–sex 8h–22h, sáb 10h–16h"; "Se fora do horário de atendimento …, não
-  haverá acesso".
-- **Fonte:** a página de atendimento da Caixa informa atendimento humano de segunda a sexta,
-  das **8h às 21h**, e aos sábados, das 10h às 16h. O **atendimento eletrônico funciona 24 horas,
-  7 dias por semana**. O escopo declarado do número é "PIS, Benefícios Sociais, FGTS e Cartão
-  Social".
-- **A v2 deve:** corrigir o horário. Fora do horário humano a URA continua atendendo; o que falta
-  é o transbordo para o atendente. Isso muda as etapas 5 e 6 e o fail point de disponibilidade.
-
-### F7 — Decreto nº 11.034/2022 descrito de forma errada
-
-- **Trechos da v1:** "Trata de requisitos para SAC de entidades públicas federais"; "Não foi
-  encontrado link oficial do decreto na íntegra"; "fixaria algumas metas (como 80% chamadas
-  atendidas em 60 seg.)".
-- **Fonte:** o decreto regulamenta o Código de Defesa do Consumidor para fixar normas sobre o SAC
-  dos **fornecedores dos serviços regulados pelo Poder Executivo federal**. O texto está no
-  Planalto. O art. 5º remete o tempo máximo de espera a ato dos órgãos reguladores. Não existe
-  meta de "80% em 60 segundos" no decreto. A Caixa tem SAC próprio (0800 726 0101), diferente do
-  0800 726 0207.
-- **A v2 deve:** corrigir a descrição e tratar a aplicabilidade do decreto ao 0800 726 0207 como
-  pendência (P7), não como fato.
-
-### F8 — O Acórdão TCU 1.621/2026 não auditou o 0800 da Caixa
-
-- **Trechos da v1:** "TCU ressaltou que a URA atual é insuficiente para explicar bloqueios"; no
-  fail point F3, "Acórdão TCU 1621/2026: identificou falhas de comunicação e orientação", com
-  confiança "Alta" sobre o atendente da Caixa; "O TCU reconheceu esses problemas e recomendou
-  melhor integração".
-- **Fonte:** a auditoria (TC 015.553/2025-6, julgado em 24/6/2026)
-  avaliou o **serviço digital** do MTE: Portal Emprega Brasil e Carteira de Trabalho Digital,
-  além do Empregador Web e dos sistemas usados pelo Sine. A notícia do TCU **não menciona a Caixa,
-  o 0800, a URA nem atendentes da Caixa**. Os achados foram: dados digitados duas vezes no
-  Empregador Web e no eSocial; bloqueios, indeferimentos e recursos decorrentes; canais de
-  atendimento com dificuldade de responder rapidamente e trabalhador encaminhado de um lugar para
-  outro; falta de base única de conhecimento; análise de recursos demorada e imprevisível. A
-  decisão divulgada é uma **determinação** ao MTE para, em 180 dias, integrar o serviço ao
-  eSocial, e não uma recomendação.
-- **A v2 deve:** separar o que o TCU constatou (canais do MTE e rede Sine) do que é inferência
-  para o 0800 da Caixa; escrever "determinou"; rebaixar a confiança dos fail points F2 e F3 para
-  "inferência por analogia".
-
-### F9 — Nomes de documentos, sistemas e canais
-
-- **"DSD":** a v1 dá três versões incompatíveis. O documento é "emitido pelo empregador"; o MTE
-  "emite o DSD (impresso)"; há "emissão do DSD semanalmente" pelo art. 65 da Res. 957. O serviço
-  no gov.br diz que o trabalhador recebe **do empregador** o **Requerimento do Seguro-Desemprego**.
-- **Resíduos de texto e nomes errados:** "hebraico/protocolo"; "Cartão de Trabalho Digital" (o
-  nome é Carteira de Trabalho Digital); "empenhador web"; "SINE/FGTS" (FGTS não é unidade de
-  atendimento); "instrumentos do CadÚnico (Cartão Cidadão)"; "SPB, SIAPE"; "Softplan?";
-  "(fatura)".
-- **A v2 deve:** usar os nomes oficiais e remover os resíduos.
-
-### F10 — Volumes incompatíveis com as fontes
-
-- **Trechos da v1:** "cerca de 3,4 milhões de requerimentos foram apresentados em 2024"; "Em
-  2024, foram pagas ~18 milhões de parcelas".
-- **Fontes:**
-  - em 2024 houve cerca de **7,44 milhões** de pedidos, segundo o MTE (Estado de Minas);
-  - só em setembro de 2025 foram **648.165** requerimentos do trabalhador formal, **80,6% via
-    web** (boletim do IJSN com dados da BGSD/MTE);
-  - o documento de contratação do MTE estima **170.366.759 parcelas em 60 meses**, cerca de 34
-    milhões por ano.
-- Os dois números da v1 ficam em torno da metade do que as fontes indicam, e nenhum tem fonte.
-- **A v2 deve:** substituir pelos números com fonte e data.
-
-### F11 — O instrumento MTE–Caixa não é inteiramente sigiloso
-
-- **Trechos da v1:** "Contrato MTE–Caixa (não disponível)"; "Não foi possível obter o texto do
-  contrato ou convênio".
-- **Fonte:** o MTE publicou documento de contratação cujo objeto é a "operacionalização dos
-  pagamentos do benefício Seguro-Desemprego": 170.366.759 parcelas a R$ 2,25, total de
-  R$ 383.325.207,75, prazo de 60 meses, com fundamento no art. 64, §1º, da Res. 957 c/c o art. 15
-  da Lei 7.998.
-- **A v2 deve:** usar o documento e dizer se ele trata também do atendimento ao cidadão (0800) ou
-  só do pagamento. Se só do pagamento, a obrigação de atender por telefone vem de outro
-  instrumento, e isso entra em P3.
+### F6 — O TCU não auditou a Caixa, o 0800, a Central 158 nem a Dataprev
+- **Trechos da v1:** fail point da etapa 6 ("O atendente do 0800 da Caixa não acessa a base do
+  MTE/Dataprev"), com evidência "Auditoria" e fonte TCU; fail point da etapa 3 ("Regras
+  automatizadas da Dataprev [...] pequenas diferenças em remunerações de rescisão ou código CBO");
+  etapa 7 ("Central 158 do MTE (com filas crônicas de espera)"); P3 e P4, com fonte TCU.
+- **Fonte:** a notícia do TCU sobre o Acórdão 1.621/2026-Plenário (TC 015.553/2025-6, sessão de
+  24/6/2026) diz que a auditoria avaliou o serviço digital do MTE (Portal Emprega Brasil e Carteira
+  de Trabalho Digital), o Empregador Web e os sistemas usados pelo Sine. O texto **não menciona
+  Caixa, 0800, URA, Central 158, Dataprev nem CBO**. O que ele constata: dados digitados duas vezes
+  no Empregador Web e no eSocial; bloqueios, indeferimentos e recursos decorrentes; canais de
+  atendimento com dificuldade de responder e resolver; falta de base de conhecimento única, que
+  leva o trabalhador a ser "encaminhado de um lugar para outro"; análise de recursos "demorada e
+  imprevisível".
+- **A v2 deve:** citar o TCU só para o que a fonte diz e reclassificar como **inferência** tudo o
+  que a v1 estende ao 0800 da Caixa, à Central 158 e à Dataprev.
 
 ---
 
-## 2. Afirmações sem fonte e lacunas de evidência (L)
+## 2. Afirmações sem fonte (L)
 
-### L1 — Nenhuma URL no relatório
+### L1 — Comportamento da URA descrito sem fonte
+- **Trechos da v1:** "autentica-se com CPF/NIS"; "A URA informa apenas a situação financeira ('não
+  emitida', 'bloqueada' ou 'inexistente')"; "navegação estruturada sob o agrupador 'Benefícios
+  Sociais / do Trabalhador'"; "Permite consulta de calendário, quantidade de parcelas emitidas e
+  saldo disponível".
+- **Fonte:** a página de atendimento da Caixa informa apenas o escopo do número ("PIS, Benefícios
+  Sociais, FGTS e Cartão Social") e os horários. Nada diz sobre menus, autenticação ou mensagens.
+  O meta-prompt proibia descrever menus e falas da URA sem fonte.
+- **A v2 deve:** retirar esses detalhes ou marcá-los como hipótese, manter só o mínimo verificado e
+  deixar P1 como **aberta**.
 
-- A v1 termina dizendo que "Todas as citações de páginas governamentais ou oficiais foram
-  referenciadas com link e linha de texto". Não há uma única URL. A coluna "Fonte (link)" da
-  matriz traz só rótulos como "Planalto (Lei 7.998/90)".
-- **A v2 deve:** dar URL completa e data de acesso para toda fonte.
+### L2 — P2 "fechada" sem fonte
+- **Trecho da v1:** "Os atendentes [...] são **terceirizados**, admitidos por empresas contratadas
+  mediante licitação pública"; "operador terceirizado" nas etapas 6 e na matriz.
+- **Fonte:** a v1 aponta a página geral de licitações da Caixa e "editais [...] no Compras.gov.br",
+  sem contrato, edital ou número. Não há documento que ligue um contrato ao 0800 726 0207.
+- **A v2 deve:** reabrir P2 e tirar "terceirizado" do blueprint, ou apresentar o documento.
 
-### L2 — Roteiros de URA inventados
+### L3 — P3 "fechada" por inferência
+- **Trechos da v1:** "O operador do 0800 da Caixa acessa unicamente a base transacional de
+  desembolso"; "não tem visibilidade das pendências"; "Ausência de API com MTE"; "O contrato [...]
+  limita a Caixa à liquidação financeira" (fail point da etapa 6, evidência "Norma").
+- **Fonte:** os arts. 64 a 66 da Res. 957 tratam do fluxo financeiro e dos lotes de DSD entre o MTE
+  e a Caixa. Não dizem o que o atendente ou a URA consultam. O contrato não foi lido.
+- **A v2 deve:** tratar o acesso do atendente como **hipótese** a validar; P3 fica **parcial** (o
+  fluxo de lotes está documentado; o acesso do canal, não).
 
-- **Trechos da v1:** "Bem-vindo ao Caixa Cidadão. Para seguro-desemprego, pressione X";
-  "Pressione 1 para saber se seu benefício já foi habilitado"; "Pressione 2 para receber
-  orientações gerais"; "pressione 9 para falar com atendente".
-- Isso contradiz a própria Parte VIII, que classifica a árvore da URA como "NÃO VERIFICADO".
-- **A v2 deve:** remover os roteiros e descrever a URA como hipótese, com o mínimo verificado:
-  atendimento eletrônico 24h e escopo de PIS, benefícios sociais, FGTS e cartão social (F6).
+### L4 — Nomes de sistemas e detalhes técnicos sem fonte
+- **Trechos da v1:** "SICAP/SICI"; "SDWeb Central"; "módulo de Gestão de Recursos"; "Barramento de
+  Lotes DSD"; "Sistema de Notificação Eletrônica"; "barramento push"; "OAuth"; batimento com "RAIS
+  × Receita Federal"; "código de 10 dígitos"; eventos "S-2299 e S-1200"; mensagens "divergência
+  CNIS" e "reenvio de lote" no aplicativo.
+- **A v2 deve:** dar fonte para cada item ou retirá-lo. No blueprint, basta o nome genérico
+  (sistema de pagamento da Caixa, sistema do Seguro-Desemprego do MTE).
 
-### L3 — Números e nomes de empresas sem fonte
-
-- "até 250 mil chamadas/dia no lançamento do serviço"; "a Caixa citou 1.500 operadores em 2012";
-  "Caixa (contrato com Speedmais/Prosegur)"; "dezenas de manifestações" no Fala.BR; "relatos de
-  usuários em fóruns"; processamento "em até alguns dias úteis".
-- **A v2 deve:** dar fonte ou retirar. Nome de empresa contratada sem fonte não pode ficar: é
-  afirmação sobre terceiros que pode ser falsa.
-
-### L4 — Comportamento do atendente e acesso a sistemas apresentados como fato
-
-- "sistemas de voice-over-IVR acessam bases da Caixa para autenticar cidadão (por CPF, PIS)";
-  "o atendente pesquisa no sistema de pagamento do seguro-desemprego (via Dataprev/Caixa)"; "ele
-  pode dizer 'seu benefício está bloqueado pelo MTE' … (conforme relatos)"; "Não faz nenhum
-  cadastro em nome do cidadão".
-- **A v2 deve:** marcar cada item como hipótese a validar (P3), não como fato.
-
-### L5 — Normas citadas sem transcrição
-
-- Res. 957, arts. 8º, 13 a 15 e 64 a 66; Lei 14.129/2021, arts. 14 e 20–21; Lei 13.460/2017,
-  art. 5º, VI e VII; LGPD, art. 7º, III.
-- Na Lei 13.460, o art. 5º traz **diretrizes** de atendimento (VI, cumprimento de prazos e normas
-  procedimentais; VII, definição, publicidade e observância de horários). Os **direitos básicos**
-  do usuário estão no art. 6º.
-- **A v2 deve:** transcrever um trecho curto de cada dispositivo que usar.
+### L5 — P5 "fechada" além do que o decreto diz
+- **Trechos da v1:** "sob o qual funciona a Coordenação-Geral de Seguro-Desemprego e Abono
+  Salarial"; recurso "operacionalizado em nível regional pelas Seções/Setores [...] das SRTEs"; na
+  transcrição do art. 28, o acréscimo "[atual Secretaria de Proteção ao Trabalhador/MTE]".
+- **Fonte:** o Decreto 12.764, de 28/11/2025, confirma a Secretaria de Proteção ao Trabalhador
+  (art. 24) e o Departamento de Gestão de Benefícios (art. 25, II). Os artigos citados não mencionam
+  coordenação-geral, unidades regionais nem julgamento de recurso. O art. 28 da Res. 957 ainda diz
+  "Secretaria de Trabalho do Ministério do Trabalho e Previdência"; a equivalência é inferência.
+- **A v2 deve:** deixar P5 como **parcial** e não inserir texto dentro de transcrição de norma.
 
 ---
 
 ## 3. Inferências indevidas (I)
 
-### I1 — O trabalhador não é passivo: falta a ação central da jornada
+### I1 — Art. 8º da Res. 957: faculdade apresentada como regra
+- **Trechos da v1:** "o trabalhador é notificado de forma exclusivamente digital"; no fail point da
+  etapa 4, a notificação "não emite alerta claro (push/SMS)", com evidência "Norma".
+- **Fonte:** o art. 8º diz que as notificações "**poderão** ser realizadas exclusivamente por meio
+  digital, **mediante anuência do segurado**". A norma não trata de push nem de SMS.
+- **A v2 deve:** descrever como faculdade condicionada à anuência e reclassificar a parte sobre
+  alertas como hipótese.
 
-- **Trechos da v1:** "o cidadão acompanha passivamente"; "Se o empregador não concluir o
-  processo, o trabalhador não tem ação a essa altura, aguardando"; "Trabalhador recebe
-  documentos, aguarda conclusão do requerimento".
-- **Fontes:** pelo serviço no gov.br, o trabalhador recebe do empregador o Requerimento do
-  Seguro-Desemprego e **ele mesmo solicita** o benefício pela Carteira de Trabalho Digital ou pelo
-  gov.br, ou presencialmente na SRT ou no Sine (Res. 957, art. 5º). O prazo de 7 a 120 dias do
-  art. 41 é do trabalhador.
-- **Efeito:** o blueprint perde a ação mais importante do cidadão. A etapa 3 tem de ser
-  "Trabalhador solicita o benefício", com seus canais e evidências.
+### I2 — Decreto nº 11.034/2022: conclusão categórica
+- **Trecho da v1:** "Conclusão jurídica: NÃO se aplica."
+- **Fonte:** o art. 1º alcança os "fornecedores dos serviços regulados pelo Poder Executivo
+  federal". A Caixa é instituição financeira e mantém o SAC 0800 726 0101. Se o 0800 726 0207 fica
+  fora do decreto é interpretação, e a v1 não cita norma, parecer ou decisão que o afirme.
+- **A v2 deve:** apresentar como argumento e registrar a questão como pendência (P7).
 
-### I2 — Gravidade e confiança mal calibradas
-
-- A v1 diz: "não identificamos caso de perda total de direito". Perder o prazo de 120 dias impede
-  a habilitação daquela dispensa. É o caso mais grave da jornada e deve ser **crítico**.
-- A confiança "Alta" de F1 e F3 apoia-se no TCU, que não auditou o 0800 (F8). F6 é classificado
-  como gravidade "Alta" com base em "relatos".
-- **A v2 deve:** usar escala explícita (crítica, alta, média, baixa) e ligar a confiança ao tipo
-  de evidência: norma, auditoria, dado oficial, inferência ou hipótese.
-
-### I3 — "O 0800 só serve para informação" é afirmado e perguntado ao mesmo tempo
-
-- **Trecho da v1:** "(saiba que só serve para informação, não oficial)". A pergunta 1 da Parte X
-  pergunta exatamente isso.
-- **As fontes divergem:** a página de perguntas frequentes do Seguro-Desemprego na Caixa inclui o
-  0800 726 0207 entre os canais indicados para requerer, ao lado do CAIXA Tem e do Portal Cidadão.
-  Já a Res. 957, art. 5º, lista como canais o gov.br, a Carteira de Trabalho Digital e o
-  atendimento presencial na SRT ou no Sine.
-- **A v2 deve:** não afirmar nem uma coisa nem outra; registrar a divergência como P6 e como
-  possível fail point (informação oficial contraditória sobre onde requerer).
-
-### I4 — Notificação: "poderão" virou "só"
-
-- **Trecho da v1:** o fail point F4 transcreve que as notificações "poderão ser realizadas
-  exclusivamente por meio digital", mas a descrição diz que "o normativo permite **só** envio por
-  portal/app, sem carta".
-- **A v2 deve:** transcrever o art. 8º da Res. 957 e dizer se é regra ou faculdade. O efeito no
-  blueprint (o cidadão que não acessa o gov.br descobre a pendência ligando) continua válido como
-  hipótese.
+### I3 — Gravidade e tipo de evidência mal calibrados
+- Sete dos oito fail points têm gravidade "Alta". A etapa 5 traz "Dado Oficial" para um conteúdo
+  (URA exige CPF/NIS) que a página da Caixa não contém. As etapas 3, 6 e 7 trazem "Auditoria" para
+  inferências (F6).
+- **A v2 deve:** usar escala com critério (crítica = perda do direito; alta = atraso de renda;
+  média = retrabalho; baixa = incômodo) e ligar cada fail point a um só tipo de evidência.
 
 ---
 
 ## 4. Omissões (O)
 
-### O1 — Backstage e processos de suporte omitidos
+### O1 — Perguntas frequentes da Caixa sobre o Seguro-Desemprego
+- A página oficial lista o "Serviço de Atendimento ao Cidadão, pelo 0800 726 0207" entre os canais
+  para "acompanhar a situação de sua parcela". Na pergunta "Fiz o requerimento [...] há mais de 30
+  dias e não foi liberado", responde: "Dúvidas relativas à concessão e valor do benefício devem ser
+  verificadas nos canais de atendimento do MTE: Aplicativo Carteira de Trabalho Digital ou Portal
+  Gov.br".
+- É a evidência documental do encaminhamento Caixa → MTE, que a v1 sustentou só com inferência.
+- **A v2 deve:** usar essa fonte nas etapas 5 e 6 e no fail point do encaminhamento.
 
-- O **Empregador Web**, com transmissão por certificado ICP-Brasil (Res. 957, art. 40, §1º).
-- A **unidade gestora** no MTE (o TCU apontou, em 2024, a CGGB, dentro da SPPT) e a
-  **Secretaria que julga o recurso** (Res. 957, art. 28).
-- A **Dataprev** como processadora dos requerimentos, contratada pelo MTE.
-- A **operação de pagamento da Caixa**, que tem três modalidades: crédito em conta indicada na
-  Caixa ou em outro banco por TED; crédito em conta Caixa selecionada automaticamente; crédito em
-  Poupança Social Digital, movimentada pelo CAIXA Tem (Lei nº 14.075/2020), para quem não tem
-  conta na Caixa.
-- A **base de conhecimento** do atendimento (o TCU apontou falta de base única nos canais do MTE).
-- A **BGSD** como base estatística do programa.
-
-### O2 — Evidências físicas omitidas ou genéricas
-
-- Faltam:
-  - o **Requerimento do Seguro-Desemprego** entregue pelo empregador, com seu número;
-  - o termo de rescisão;
-  - a tela de solicitação na Carteira de Trabalho Digital;
-  - a notificação na conta gov.br;
-  - o eventual protocolo do atendimento no 0800 (a verificar);
-  - o extrato do crédito no CAIXA Tem ou no banco;
-  - o cartão ou a biometria para saque.
-- "Gravação da ligação" e "anotações do atendente" não são evidências físicas: o cidadão não as
-  vê. Evidência física é o que o cidadão vê, ouve ou guarda.
+### O2 — Falta a etapa de pagamento
+- A jornada termina no recurso; o recebimento aparece só como "desfecho". O serviço no gov.br
+  descreve a ordem do crédito: conta informada pelo trabalhador; poupança na Caixa; Poupança Social
+  Digital; cartão em terminais e lotéricas; agência. A Caixa acrescenta o CAIXA Tem e a biometria.
+- **A v2 deve:** criar a etapa "recebe as parcelas", com evidências (extrato, cartão, aplicativo).
 
 ### O3 — Fail points não identificados
 
 | Fail point omitido | Etapa e camada | Evidência |
 |---|---|---|
-| Perda do prazo de 120 dias para solicitar | Solicitação; ação do cidadão | Res. 957, art. 41 (crítico) |
-| Recurso demorado e imprevisível | Recurso; backstage do MTE | TCU, Ac. 1.621/2026 |
-| Trabalhador encaminhado de um canal a outro (Caixa, MTE, Sine) | Atendimento; frontstage | TCU para os canais do MTE; inferência para o 0800 |
-| Informação oficial contraditória sobre onde requerer | Informação; frontstage | FAQ da Caixa × Res. 957, art. 5º (I3) |
-| Atendimento humano só das 8h às 21h, URA 24h | Ligação; frontstage | Caixa (F6) |
-| Crédito em conta não reconhecida ou não encontrada pelo cidadão | Pagamento; suporte da Caixa | Hipótese, a partir das três modalidades de crédito (O1) |
-| Notificação digital não vista | Acompanhamento; suporte | Res. 957, art. 8º (I4) |
+| Perda do prazo de 120 dias para requerer | Solicitação; ação do cidadão | Res. 957, art. 41 (norma) |
+| Notificação presumida válida 5 dias após ficar disponível no sistema, mesmo sem leitura | Acompanhamento; suporte | Res. 957, art. 27, §4º (norma) |
+| Parcela devolvida ao FAT após 67 dias sem saque | Pagamento; suporte | Res. 957, art. 21 (norma) |
+| Atendimento humano do 0800 só das 8h às 21h (sábados, das 10h às 16h) | Ligação; frontstage | Página de atendimento da Caixa (dado oficial) |
+| Quem não usa o meio digital depende do atendimento presencial | Solicitação e recurso; frontstage | Res. 957, arts. 5º, §2º, e 42, parágrafo único (norma) |
 
-### O4 — Normativos omitidos
-
-- Lei 7.998/1990, arts. 3º (requisitos), 4º (duração), 5º (valor) e 15 (pagamento pelos bancos
-  oficiais).
-- Res. 957/2022, arts. 5º (canais), 28 (recurso), 40, §1º (Empregador Web), 41 (prazo) e 64, §1º
-  (agente pagador).
-- Lei nº 14.075/2020 (Poupança Social Digital).
-- Lei nº 14.129/2021, art. 3º, XVI (permanência do atendimento presencial), relevante para o
-  trabalhador sem autonomia digital.
-- Lei 9.784/1999, arts. 56 e 59, como norma subsidiária (F4).
-
-### O5 — A pendência P5 ignorou o anexo
-
-- O anexo do exercício 2.1 já trazia a CGGB/SPPT (documento do TCU de 2024) e o art. 28 da
-  Res. 957. A v1 diz que "não foi possível obter" a unidade.
-- **A v2 deve:** partir do anexo e verificar a estrutura vigente do MTE.
+### O4 — Instrumento MTE–Caixa não localizado
+- A v1 cita o art. 66 ("contrato firmado"), mas não procurou o contrato. O MTE publicou documento
+  de contratação da Caixa para a "operacionalização dos pagamentos do benefício Seguro-Desemprego"
+  (170.366.759 parcelas a R$ 2,25, em 60 meses), conferido na auditoria anterior deste exercício:
+  https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/licitacoes-e-contratos/pca/072026completo.pdf
+- **A v2 deve:** citar o documento e dizer que ele trata do pagamento; se o atendimento telefônico
+  está no objeto é ponto em aberto (P3).
 
 ---
 
 ## 5. Falhas de método do blueprint (B)
 
-### B1 — Linha de visibilidade inconsistente
+### B1 — Evidência física e linha de visibilidade
+- A etapa 3 traz como evidência física um "Registro digital assíncrono nos bancos de dados da
+  União (invisível ao trabalhador)". Evidência física é o que o cidadão vê, ouve ou guarda.
+- Na etapa 5, "digitação de CPF/NIS" e "mensagens sonoras" dependem de L1.
+- **A v2 deve:** deixar "nenhuma" quando não houver evidência física e dizer, em cada etapa, de
+  quem é o canal (empregador, MTE, Caixa ou Sine).
 
-- O cabeçalho da tabela diz "Frontstage (Caixa/URA)", mas nas etapas 2 e 4 o frontstage é o app
-  do MTE.
-- Na etapa 7, "Atendente consulta sistema interno" está no frontstage, enquanto o texto abaixo da
-  tabela diz que essa consulta é backstage. A v1 chega a usar "semifront".
-- **Regra para a v2:**
-  - frontstage é o que o cidadão vê ou ouve de quem presta o serviço (pessoa, URA, app);
-  - backstage é o que esse prestador faz sem o cidadão ver;
-  - suporte são os sistemas e as unidades que apoiam sem contato com o cidadão.
-- Cada etapa deve dizer qual é o canal: 0800 da Caixa, serviço digital do MTE, Sine ou empregador.
-
-### B2 — Etapas misturadas e etapa de pagamento ausente
-
-- A etapa 3 mistura a ação do empregador com a do trabalhador.
-- A etapa 8 mistura correção, recurso e pagamento.
-- O recebimento das parcelas, que é uma etapa visível para o cidadão, não existe como etapa
-  própria.
-- **Sequência sugerida:**
-  1. dispensa e entrega do requerimento;
-  2. busca de informação;
-  3. solicitação do benefício;
-  4. acompanhamento e descoberta da pendência;
-  5. ligação ao 0800 e URA;
-  6. atendente;
-  7. correção ou recurso (caminho de exceção);
-  8. recebimento das parcelas.
-
-### B3 — Fail points fora do blueprint
-
-- A tabela da Parte IV marca só F1 a F3. F4 a F6 não estão ancorados em etapa e camada, e F5 e F6
-  apoiam-se em "relatos".
-- **A v2 deve:** ancorar cada fail point em uma etapa, uma camada e um tipo de evidência.
+### B2 — Etapa que não é do cidadão e jornada só de falha
+- A etapa 3 ("Processamento e Bloqueio Sistêmico") é um processo de bastidor. Na ótica do cidadão,
+  a etapa é "aguarda a primeira parcela".
+- A jornada só descreve o caminho com bloqueio. Falta o caminho em que o benefício é pago sem
+  pendência, que é a referência para localizar onde a falha desvia o cidadão.
+- **A v2 deve:** renomear a etapa 3 pela ação do cidadão e indicar o ponto de desvio.
 
 ---
 
 ## 6. Pendências (P)
 
-| ID | Situação após esta auditoria | O que fazer |
+| ID | Situação após a auditoria | O que a v2 deve fazer |
 |---|---|---|
-| P1 — árvore da URA | Aberta. A v1 preencheu a lacuna com roteiros inventados (L2). | Manter como hipótese; validar no grill-me. |
-| P2 — vínculo dos atendentes | Aberta. Nem a v1 nem esta auditoria acharam fonte. | Retirar nomes de empresas (L3). |
-| P3 — integração Caixa–MTE–Dataprev | Parcial. O documento do MTE dá o objeto do pagamento (F11); o acesso do atendente a sistemas segue sem fonte (L4). | Ler o documento; manter o resto como hipótese. |
-| P4 — volume e motivos das ligações | Parcial. Há volumes anuais de requerimentos (F10); não há dados de chamadas. | Usar os volumes com fonte; manter as chamadas como lacuna. |
-| P5 — unidade do MTE | Parcial. O anexo já trazia CGGB/SPPT e o art. 28 (O5). | Confirmar a estrutura vigente. |
-| **P6 (nova)** — o 0800 recebe requerimento? | Fontes oficiais divergem (I3). | Registrar a divergência; validar no grill-me. |
-| **P7 (nova)** — o Decreto 11.034 se aplica ao 0800 726 0207? | Questão de interpretação (F7). | Tratar como pendência, não como fato. |
+| P1 — árvore da URA | **Aberta.** Verificado só o escopo e os horários (L1). | Manter como hipótese. |
+| P2 — vínculo do atendente | **Aberta.** Sem documento (L2). | Reabrir. |
+| P3 — integração Caixa–MTE | **Parcial.** Lotes de DSD documentados; acesso do canal, não (L3, O4). | Separar fato de hipótese. |
+| P4 — volume e motivos das ligações | **Aberta.** Não há dado de chamadas; o TCU fala em muitas reclamações sobre o serviço digital (F6). | Manter como lacuna. |
+| P5 — unidades do MTE | **Parcial.** Secretaria e departamento confirmados (L5). | Rebaixar. |
+| **P6 (nova)** — o que o 0800 informa sobre seguro-desemprego | Documentado só o acompanhamento da parcela (O1). | Registrar. |
+| **P7 (nova)** — Decreto 11.034 e o 0800 726 0207 | Interpretação (I2). | Registrar. |
 
----
+## 7. O que a v2 precisa entregar
 
-## 7. O que a v2 precisa fazer
+1. Abrir com um quadro que trate **cada um dos 20 achados e das 7 pendências** pelo identificador,
+   dizendo se foi (a) corrigido, (b) defendido ou (c) mantido em aberto.
+2. Caber em 3.000 palavras, com tabelas enxutas.
+3. Não apresentar como fato nada que dependa de L1, L2 ou L3.
 
-1. Corrigir F1 a F11 em **todas** as partes em que aparecem: síntese, blueprint, fail points,
-   matriz, tempos e perguntas.
-2. Remover os roteiros de URA (L2) e os números e nomes sem fonte (L3).
-3. Pôr URL completa e data de acesso em toda fonte (L1).
-4. Reescrever as etapas com a solicitação feita pelo trabalhador e uma etapa própria de pagamento
-   (I1, B2).
-5. Refazer a linha de visibilidade, dizendo o canal de cada etapa (B1).
-6. Incluir os fail points de O3, recalibrar gravidade e confiança (I2) e ancorar cada um em etapa e
-   camada (B3).
-7. Incluir os normativos de O4, com trecho transcrito (L5).
-8. Trazer a tabela de pendências P1 a P7 atualizada.
-9. Citar o identificador (F1, L2, I1, O3…) ao tratar cada achado.
+## Fontes consultadas (acesso em 05/12/2026)
 
----
-
-## Fontes consultadas (acesso em 04/12/2026)
-
-**Legislação**
-
-- Lei nº 7.998/1990 (texto compilado): https://planalto.gov.br/ccivil_03/Leis/L7998.htm
-- Lei nº 9.784/1999: https://www.planalto.gov.br/ccivil_03/leis/L9784.htm
+- Lei nº 7.998/1990: https://www.planalto.gov.br/ccivil_03/leis/l7998.htm
+- Lei nº 8.019/1990: https://www.planalto.gov.br/ccivil_03/leis/l8019.htm
+- Lei nº 9.784/1999: https://www.planalto.gov.br/ccivil_03/leis/l9784.htm
 - Lei nº 13.460/2017: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm
-- Lei nº 14.075/2020: https://www.planalto.gov.br/CCIVIL_03/_Ato2019-2022/2020/Lei/L14075.htm
-- Lei nº 14.129/2021: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/Lei/L14129.htm
-- Lei nº 14.261/2021 (criação do MTP, revogada): https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2021/Lei/L14261.htm
-- Lei nº 14.600/2023: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14600.htm
-- Decreto nº 11.034/2022: https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2022/Decreto/D11034.htm
+- Lei nº 14.129/2021: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14129.htm
+- Decreto nº 11.034/2022: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11034.htm
+- Decreto nº 12.764/2025: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12764.htm
 - Res. CODEFAT nº 957/2022: https://www.normaslegais.com.br/legislacao/resolucao-codefat-957-2022.htm
-- Res. CODEFAT nº 957/2022 (cópia do texto publicado no DOU): https://www.lex.com.br/resolucao-codefat-no-957-de-21-de-setembro-de-2022/
-- Resoluções do Codefat sobre seguro-desemprego: https://portalfat.trabalho.gov.br/resolucoes-2/resolucoes-por-assunto/seguro-desemprego/
-- Portaria MTE nº 1.013/2015: https://www.legisweb.com.br/legislacao/?id=287277
-
-**Controle**
-
-- TCU, notícia do Acórdão 1.621/2026: https://portal.tcu.gov.br/imprensa/noticias/tribunal-avalia-servico-digital-de-seguro-desemprego-para-trabalhadores-formais
-- TCU, sumário executivo da auditoria: https://portal.tcu.gov.br/publicacoes-institucionais/sumario-executivo/auditoria-seguro-desemprego-emprega-brasil
-- TCU, Minuto do TCU (determinação de 180 dias): https://portal.tcu.gov.br/imprensa/minuto-do-tcu/ymsa6f08xc1prjuumv6xor8m
-- TCU, ofício de 2024 que encaminha o Acórdão 135/2024 (CGGB/SPPT e Dataprev): https://www2.camara.leg.br/atividade-legislativa/comissoes/comissoes-permanentes/cssf/arquivos/12-02-2024-aviso-50-gp-tcu
-
-**Caixa, MTE e gov.br**
-
-- Caixa, canais de atendimento e horários: https://www.caixa.gov.br/atendimento
+- TCU, notícia do Acórdão 1.621/2026-Plenário: https://portal.tcu.gov.br/imprensa/noticias/tribunal-avalia-servico-digital-de-seguro-desemprego-para-trabalhadores-formais
+- Caixa, canais de atendimento: https://www.caixa.gov.br/atendimento/Paginas/default.aspx
 - Caixa, perguntas frequentes do Seguro-Desemprego: https://www.caixa.gov.br/beneficios-trabalhador/seguro-desemprego/perguntas-frequentes/Paginas/default.aspx
-- Caixa, pagamento em Poupança Social Digital: https://www.caixa.gov.br/beneficios-trabalhador/seguro-desemprego/perguntas-frequentes-poupanca-social-digital/Paginas/default.aspx
-- gov.br, Solicitar o seguro-desemprego: https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego
-- MTE, documento de contratação da Caixa para os pagamentos: https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/licitacoes-e-contratos/pca/072026completo.pdf
-
-**Dados**
-
-- IJSN, boletim do Seguro-Desemprego (BGSD, setembro de 2025): https://ijsn.es.gov.br/Media/IJSN/PublicacoesAnexos/boletins/Seguro_desemprego/Seguro%20Desemprego%20-%20Setembro%20de%202025.pdf
-- Estado de Minas, 7,44 milhões de pedidos em 2024: https://www.em.com.br/emfoco/2025/02/26/um-direito-ameacado-pela-crise-e-pelas-novas-regras-confira/
+- Caixa, Seguro-Desemprego: https://www.caixa.gov.br/beneficios-trabalhador/seguro-desemprego/Paginas/default.aspx
+- gov.br, Solicitar o Seguro-Desemprego: https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego

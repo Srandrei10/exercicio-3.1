@@ -1,160 +1,143 @@
 # C — Service Blueprint AS-IS: atendimento ao Seguro-Desemprego pelo 0800 726 0207 da Caixa
 
-> **Aluno:** Andrei Rodrigues · **Data:** 04/12/2026
-> **Base:** `B_relatorio_assistente_v3.md` (pesquisa, auditada duas vezes) e as decisões da sessão
-> `C_grill_transcript.md` (rodadas indicadas como R1 a R17).
-> **Modelo:** Shostack (1984) e Bitner et al. (2008): cinco camadas (evidências físicas, ações do
-> cidadão, frontstage, backstage, processos de suporte) separadas por três linhas (interação,
-> visibilidade e interação interna).
+> **Serviço:** atendimento ao Seguro-Desemprego do trabalhador formal dispensado sem justa causa no
+> canal telefônico Atendimento CAIXA Cidadão (0800 726 0207). **Agente pagador e dono do canal:**
+> Caixa Econômica Federal. **Gestor do benefício:** Ministério do Trabalho e Emprego (MTE).
+> **Custeio e norma:** FAT e CODEFAT.
+> **Método:** Service Blueprint de G. Lynn Shostack (1984): cinco camadas, três linhas e fail
+> points.
+> **Base:** `B_relatorio_assistente_v3.md` e as decisões da sessão `/grill-me` de 05/12/2026
+> (`C_grill_transcript.md`), em que o Claude perguntou e o **Gemini respondeu, por delegação do
+> aluno**. A coluna ou a nota "Rodada" indica onde cada decisão foi tomada.
+> **Limite declarado:** é um AS-IS documental. Ninguém ligou para o 0800; o que acontece dentro da
+> ligação (etapas 5 e 6) é hipótese, e está marcado como tal.
 
-**Legenda**
+## 1. Propósito e recorte (rodada 1)
 
-- ✔ verificado em fonte primária;
-- **(H)** hipótese, não verificada;
-- **⚠ FPn** fail point (ID do v3);
-- **Pn** pendência de validação (seção 6);
-- **☎** fail point que gera ligação ao 0800 (hipótese, R10).
-
----
-
-## 1. Escopo e persona
-
-- **Serviço:** Seguro-Desemprego, modalidade trabalhador formal dispensado sem justa causa. A
-  Caixa é o agente pagador e opera o atendimento telefônico. O MTE é o gestor e decide a
-  habilitação e o recurso. O FAT financia o benefício.
-- **Recorte (R1):** a jornada inteira, da dispensa ao recebimento das parcelas, com o 0800
-  destacado. A tese do trabalho é que boa parte da demanda do 0800 nasce de falhas em outras
-  etapas.
-- **Persona (R2):** trabalhador formal com **baixa autonomia digital**. Pede o benefício
-  presencialmente no SINE ou na SRT, não acompanha a conta gov.br e descobre pendência ou pagamento
-  ligando para o 0800. O caminho digital, majoritário (80,6% dos requerimentos via web em setembro
-  de 2025, BGSD/MTE), aparece só como contexto.
-- **Fora do escopo:** empregado doméstico, pescador artesanal, trabalhador resgatado e
-  bolsa-qualificação.
-
-## 2. Etapas na visão do cidadão (R3)
-
-| # | Etapa | Gatilho | Saída |
-|---|---|---|---|
-| 1 | Dispensa e recebimento do Requerimento | Dispensa sem justa causa | Tem o Requerimento e o TRCT |
-| 2 | Busca de informação | Precisa saber onde e até quando pedir | Sabe que deve ir ao SINE ou à SRT |
-| 3 | Solicitação presencial no SINE ou na SRT | Do 7º ao 120º dia após a dispensa | Pedido registrado |
-| 4 | Espera do resultado | Pedido registrado | Sem notícia, o que leva ao **gatilho A** para a etapa 5; ou parcela liberada, que leva à etapa 8 |
-| 5 | Ligação ao 0800 e atendimento eletrônico (URA) | Gatilho A (pendência ou falta de notícia) ou gatilho B (problema com a parcela) | Encerra; transborda para a etapa 6; ou desiste e religa |
-| 6 | Atendente da Caixa | Transbordo, só no horário humano | Problema de pagamento segue para a etapa 8; impedimento de habilitação segue para a etapa 7 |
-| 7 | Correção com o empregador e/ou recurso (exceção) | Impedimento, indeferimento ou valor errado | Deferimento leva à etapa 8; indeferimento mantido encerra a jornada |
-| 8 | Recebimento das parcelas | Parcela disponibilizada | Recebe; ou não acha o crédito, o que leva ao **gatilho B** para a etapa 5 |
-
----
-
-## 3. Blueprint
-
-### 3.1 Etapas 1 a 4: do desligamento à espera
-
-| Camada | 1. Dispensa e Requerimento | 2. Busca de informação | 3. Solicitação presencial | 4. Espera do resultado |
-|---|---|---|---|---|
-| **Evidências físicas** | TRCT; **Requerimento do Seguro-Desemprego** com número, entregue pelo empregador ✔ (Res. 957, art. 40, §3º) | Páginas do gov.br e da Caixa; **página antiga da Caixa** que manda requerer na "DRT" ou em "agências credenciadas da CAIXA" ✔ | Documento de identificação com foto, CPF e NIS ✔ (art. 5º, §3º); comprovante do atendimento, se emitido (H) | **Nenhuma** chega à persona: a notificação fica na conta gov.br (P8) |
-| **Ações do cidadão** | Recebe e guarda o TRCT e o Requerimento | Procura onde e até quando pedir | Vai ao SINE ou à SRT e pede o benefício dentro do prazo (**⚠ FP1**) | Espera; não acompanha a conta gov.br |
-| *— linha de interação —* | | | | |
-| **Frontstage** | **Empregador** entrega o formulário e comunica a dispensa (R7) | Páginas do gov.br e da Caixa; balcão do SINE ou da SRT | Atendente do **SINE** ou da **SRT** recebe e registra o pedido ✔ (art. 5º, §2º) | **Vazio**: o serviço não procura o cidadão (R4) |
-| *— linha de visibilidade —* | | | | |
-| **Backstage** | Empregador transmite os dados no **Empregador Web**, com certificado ICP-Brasil ✔ (art. 40, §1º) (**⚠ FP2** ☎ nasce aqui) | MTE e Caixa publicam e atualizam orientações; a página antiga segue no ar (**⚠ FP9** ☎) | Sistema do **MTE** afere os requisitos automaticamente com os dados do empregador e das bases ✔ | MTE decide (habilita, exige, indefere) e disponibiliza a notificação; ciência presumida em 5 dias ✔ (art. 27, §4º) (**⚠ FP3** ☎, **⚠ FP4** ☎) |
-| *— linha de interação interna —* | | | | |
-| **Processos de suporte** | Empregador Web; **eSocial**; **CNIS**; **Dataprev**; Res. 957, arts. 40 e 41 | Res. 957, art. 5º; Lei 13.460/2017, art. 5º, VI e VII | Sistemas do MTE, processados pela Dataprev; CNIS; eSocial; Res. 957, art. 41; STJ, Tema 1.136 | Res. 957, arts. 8º e 27, §4º; conta gov.br como repositório da notificação |
-
-### 3.2 Etapas 5 a 8: do 0800 ao pagamento
-
-| Camada | 5. Ligação ao 0800 e URA | 6. Atendente da Caixa | 7. Correção e/ou recurso (exceção) | 8. Recebimento das parcelas |
-|---|---|---|---|---|
-| **Evidências físicas** | A chamada; mensagens gravadas (H) | A conversa; número de protocolo, se informado (H, P1) | Pedido de retificação ao empregador; protocolo do recurso; documentos; notificação da decisão | Aviso de crédito no CAIXA Tem ou extrato; comprovante de saque; cartão ou biometria |
-| **Ações do cidadão** | Liga para o 0800 726 0207 pelo gatilho A (pendência ou falta de notícia) ou pelo gatilho B (parcela) | Expõe o problema e informa os dados pedidos | Pede ao empregador que corrija o dado; recorre no SINE ou na SRT em até 120 dias da notificação ✔ (art. 27, §§1º e 2º) | Procura onde caiu o crédito; saca ou movimenta |
-| *— linha de interação —* | | | | |
-| **Frontstage** | **URA**: atendimento eletrônico 24h ✔, árvore não verificada (P1). Três saídas (H): resolve e encerra; transborda para o atendente, só de segunda a sexta das 8h às 21h e aos sábados das 10h às 16h ✔; desiste ou religa (**⚠ FP5**, **⚠ FP6**) | **Atendente da Caixa** no horário publicado ✔ | **Empregador** (correção); atendente do **SINE** ou da **SRT** (recurso) | **CAIXA Tem** (Poupança Social Digital, caminho provável da persona); sem o aplicativo, **lotérica**, **agência**, **CAIXA Aqui** ou autoatendimento ✔ (TR 5.3.8) (**⚠ FP10** ☎) |
-| *— linha de visibilidade —* | | | | |
-| **Backstage** | Roteamento e consultas automáticas (H, P1) | Consulta aos sistemas de pagamento da Caixa (H, P3). **Bifurcação (R6):** problema de **pagamento** é resolvido ou orientado pela Caixa e segue para a etapa 8; **impedimento de habilitação** não é decidido pela Caixa, e o cidadão é encaminhado ao gov.br ou ao SINE, seguindo para a etapa 7 (**⚠ FP7**) | Empregador retifica no Empregador Web ou no eSocial; **MTE — unidade julgadora a confirmar (P5)** julga em única instância ✔ (art. 28) (**⚠ FP8** ☎, **⚠ FP12**) | **MTE** emite os **DSD** em lotes semanais e os entrega à Caixa ✔ (art. 65); a **Caixa** credita na ordem do TR e devolve os arquivos de pagos e não pagos ✔ (art. 65, §4º; TR 5.3.21) |
-| *— linha de interação interna —* | | | | |
-| **Processos de suporte** | Plataforma de telefonia da Caixa; aplicabilidade do Decreto 13.135/2026 (P7) | **Contrato 07/2026**: TR 5.3.23.5 (atendimento a beneficiário com benefício bloqueado) ✔ e 4.6.1.1 (subcontratação de atendimento permitida) ✔; vínculo dos atendentes (P2); interface com MTE e Dataprev (P3) | **SPT** e **DGB** (Decreto 12.764/2025) como gestores; Dataprev; CNIS e eSocial; Res. 957, arts. 27 e 28 | **FAT**; Contrato 07/2026; sistemas de pagamento; Lei 14.075/2020; Res. 957, arts. 12, 21, 64 e 65 (parcela não sacada em 67 dias volta ao FAT) |
-
-### 3.3 Leitura das linhas
-
-- **Linha de interação:** separa o que o cidadão faz de quem ele encontra. A persona encontra o
-  empregador (etapas 1 e 7), o SINE ou a SRT (etapas 3 e 7), a Caixa (etapas 5, 6 e 8) e
-  ninguém na etapa 4.
-- **Linha de visibilidade:** separa o que o cidadão vê do que acontece por trás. A transmissão no
-  Empregador Web, a decisão do MTE, a consulta do atendente e a emissão dos DSD ficam abaixo dela.
-- **Linha de interação interna:** separa os atos dos prestadores (empregador, MTE, Caixa) dos
-  sistemas, fundos, contratos e normas que os sustentam (Empregador Web, eSocial, CNIS, Dataprev,
-  FAT, Contrato 07/2026, Res. 957).
-
----
-
-## 4. Fail points (R9 a R12)
-
-| ID | Etapa e camada | Falha | Gravidade | Confiança | ☎ | Evidência |
-|---|---|---|---|---|---|---|
-| FP1 | 3, ação do cidadão | Não pede até o 120º dia e perde o benefício daquela dispensa | Crítica | Alta | — | Res. 957, art. 41; STJ, Tema 1.136 |
-| FP2 | 1 (origem) e 4, backstage | Dado divergente entre Empregador Web e eSocial/CNIS trava a habilitação | Alta | Alta no serviço digital; baixa no reflexo no 0800 | ☎ | TCU, Ac. 1.621/2026 |
-| FP3 | 4, backstage e conteúdo da notificação | Não entende o motivo da pendência, do indeferimento ou do valor | Alta | Alta nos canais do MTE; não verificada no 0800 | ☎ | Sumário executivo do TCU |
-| FP4 | 4, frontstage vazio e suporte | Não percebe a notificação; a ciência é presumida e o prazo de recurso corre sem ele saber | **Crítica para a persona** (R11) | Média (mecanismo em P8) | ☎ | Res. 957, arts. 8º e 27, §§2º e 4º |
-| FP5 | 5, frontstage | A URA não orienta nem leva ao atendente | Não classificada (H) | Não avaliada | — | Árvore não verificada (P1) |
-| FP6 | 5 e 6, frontstage | Sem atendente fora do horário humano; a URA atende 24h | Média | Alta | — | Página de atendimento da Caixa |
-| FP7 | 6 e 7, frontstage e backstage | Encaminhado entre Caixa, MTE e SINE sem solução | Alta | Média nos canais do MTE e do SINE; baixa no 0800 (H) | — | TCU para os canais do MTE; analogia para o 0800 |
-| FP8 | 7, backstage | Recurso demorado e imprevisível | Alta | Alta quanto à existência (serviço do MTE); sem métrica verificada | ☎ | Sumário executivo do TCU |
-| FP9 | 2, evidência e backstage | Página antiga da Caixa manda requerer em "DRT" e "agências credenciadas" | Média | Alta quanto à página; média quanto ao impacto | ☎ | Página antiga da Caixa × Res. 957, art. 5º |
-| FP10 | 8, frontstage | Não acha o crédito (conta digital aberta automaticamente) ou não consegue movimentá-lo; parcela não sacada em 67 dias volta ao FAT | Média | Baixa (H) | ☎ | TR 5.3.8; Lei 14.075/2020; Res. 957, art. 21 |
-| FP12 | 7, backstage e suporte | O recurso não corrige dado do empregador; o trabalhador depende dele | Alta | Alta | — | Res. 957, art. 27, §§6º e 7º |
-
-**Nota:** não há FP11. Ele saiu na v3 por ser lacuna documental, não falha vivida pelo cidadão.
-
-**Tese da demanda por falha (R10):** seis fail points (FP2, FP3, FP4, FP8, FP9 e FP10) levam o
-cidadão ao telefone para saber o que está acontecendo. FP1 e FP12 não se resolvem por telefone;
-FP5, FP6 e FP7 acontecem dentro do próprio atendimento. A tese é hipótese: o 0800 também atende
-PIS, FGTS e cartão social, e a Caixa não publica os motivos de ligação (P4).
-
----
-
-## 5. O que está verificado e o que é hipótese no 0800
-
-| Elemento | Situação |
+| Item | Decisão |
 |---|---|
-| Número 0800 726 0207 e escopo (PIS, benefícios sociais, FGTS, cartão social) | ✔ Página da Caixa |
-| Atendimento eletrônico 24h, 7 dias | ✔ Página da Caixa |
-| Atendimento humano de segunda a sexta, 8h às 21h; sábado, 10h às 16h | ✔ Página da Caixa |
-| Obrigação da Caixa de atender beneficiário com benefício bloqueado | ✔ TR 5.3.23.5 (canal não especificado) |
-| Subcontratação do atendimento ao público | ✔ permitida (TR 4.6.1.1); não se sabe se ocorreu (P2) |
-| Menu, autenticação, protocolo e regra de transbordo | H (P1); a ligação de teste não foi feita (R14 a R16) |
-| O que o atendente vê e pode fazer | H (P3) |
-| O 0800 recebe requerimento? | Não comprovado (P6) |
+| Propósito | Mostrar onde nasce e onde aparece a **demanda por falha** que chega ao 0800 726 0207. |
+| Cidadão | Trabalhador formal dispensado sem justa causa. |
+| Início | A dispensa, quando ele recebe do empregador o Requerimento do Seguro-Desemprego. |
+| Fim | O crédito das parcelas (etapa 4) ou a decisão do recurso administrativo (etapa 8). |
+| Caminho regular | Etapas 1 a 4. Fica no blueprint como referência para marcar os pontos de desvio. |
+| Desvio | Sai da etapa 3 (parcela não liberada pelo MTE) e da etapa 4 (parcela devolvida ou creditada em conta desconhecida) para a etapa 5 (rodada 2). |
 
----
+## 2. Marcas de evidência (rodada 3)
 
-## 6. Pendências de validação (R16)
+- **[F]** fato lido em fonte: norma, contrato, página oficial ou notícia do TCU.
+- **[I]** inferência a partir de fato documentado.
+- **[H]** hipótese sem fonte, a validar.
 
-| ID | Pergunta | Instrumento | Responsável | Prazo |
+## 3. Blueprint AS-IS (rodadas 2, 4, 5 e 7)
+
+| Camada \ Etapa | 1. É dispensado e recebe o requerimento | 2. Solicita o benefício | 3. Aguarda e acompanha a liberação | 4. Recebe as parcelas | 5. Liga para o 0800 e passa pela URA | 6. Fala com o atendente e é encaminhado | 7. Procura os canais do MTE | 8. Recorre e aguarda a decisão |
+|---|---|---|---|---|---|---|---|---|
+| **Evidências físicas** | Termo de rescisão; Requerimento do Seguro-Desemprego entregue pelo empregador [F] | Tela "Solicitar o Seguro-Desemprego" no gov.br ou na Carteira de Trabalho Digital e termo de aceite [F]; no presencial, documento com foto e CPF [F] | Tela de acompanhamento: valor, quantidade de parcelas e datas de liberação [F]; notificação digital [F] | Crédito no extrato; CAIXA Tem; Cartão Social; comprovante de saque [F] | Gravação da URA [F quanto à existência; H quanto ao conteúdo]; página de perguntas frequentes da Caixa, se lida antes [I] | Voz do atendente [F quanto à existência do atendimento humano]; número de protocolo [H] | Tela do aplicativo [F]; comprovante de agendamento na FACILITA e senha no Sine ou na SRT [H] | Tela de recurso e resultado no gov.br ou no aplicativo [F] |
+| **Ações do cidadão** | Assina a rescisão, recebe os documentos e descobre o prazo de 7 a 120 dias | Informa o requerimento, confere os dados, aceita os termos e indica a conta | Espera 30 dias e consulta o aplicativo | Movimenta a conta ou saca | Liga, informa dados e pede atendente [H] | Relata que a parcela não veio e ouve a orientação de procurar os canais do MTE [H] | Liga para a Central 158, agenda e vai ao posto | Recorre em até 120 dias e aguarda |
+| — *Linha de interação* — | | | | | | | | |
+| **Frontstage** (o que ele vê ou ouve) | Empregador ou seu departamento pessoal | Portal gov.br e aplicativo Carteira de Trabalho Digital; atendente do Sine ou da SRT para quem não usa o meio digital | Tela de acompanhamento do aplicativo | CAIXA Tem, terminais, lotéricas e agências da Caixa | URA do 0800 726 0207 (24 horas) [F]; menus [H] | Atendente do 0800 (segunda a sexta, 8h às 21h; sábados, 10h às 16h) [F]; vínculo não verificado [H] | Aplicativo; operador da Central 158; atendente do Sine ou da SRT | Tela de recurso no gov.br ou no aplicativo; atendimento presencial |
+| — *Linha de visibilidade* — | | | | | | | | |
+| **Backstage** (quem age sem ser visto) | Contador ou departamento pessoal transmite os dados | Recepção do requerimento pelo MTE (equipe não identificada [H]) | Área gestora do MTE (Departamento de Gestão de Benefícios, Secretaria de Proteção ao Trabalhador) aplica as regras de habilitação e emite os lotes semanais | Retaguarda de pagamentos da Caixa valida CPF, nome e data de nascimento, devolve parcela ao MTE, localiza conta ou abre Poupança Social Digital [F] | Nenhum ator humano [H] | Atendente consulta o sistema de pagamentos [H] | Atendentes da Central 158 e do Sine consultam o sistema do Seguro-Desemprego, sem base de conhecimento única [F, TCU] | Unidade do MTE que julga o recurso (não identificada: P5) |
+| — *Linha de interação interna* — | | | | | | | | |
+| **Processos de suporte** | Empregador Web; eSocial | Plataforma gov.br; sistema do Seguro-Desemprego do MTE | Sistema do Seguro-Desemprego do MTE; Dataprev [I]; Res. CODEFAT 957 | Sistema de pagamentos da Caixa; Contrato MTE–Caixa nº 07/2026; FAT; Dataprev (recebe o arquivo diário de pagamentos) [F] | Telefonia do 0800 [H] | Sistema de pagamentos da Caixa [H]; perguntas frequentes da Caixa [F] | Plataforma FACILITA; sistema do Seguro-Desemprego do MTE | Sistema do Seguro-Desemprego do MTE; Res. 957, arts. 27, 28 e 31 |
+| **⚠ Fail points** | FP1 | FP2, FP3 | FP4, FP5 | FP6, FP7 | FP8 | **FP9 (central)** | FP10 | FP11 |
+
+**Onde passa a linha de visibilidade (rodada 4).** Acima dela fica o que o trabalhador vê ou ouve.
+Abaixo, tudo o que é digitado, cruzado, emitido em lote ou devolvido sem ele ver: a transmissão ao
+Empregador Web e ao eSocial, as regras de habilitação do MTE, a emissão dos lotes, a validação
+cadastral e a devolução de parcelas pela Caixa, a consulta do atendente e a análise do recurso. O
+empregador fica no frontstage só pelo contato da etapa 1; o que ele digita fica abaixo da linha.
+
+## 4. Fail points (rodada 6)
+
+Escala: **crítica** = perda do direito; **alta** = atraso de renda; **média** = retrabalho ou
+desvio de canal; **baixa** = incômodo. FP9 e FP10 subiram para alta com o critério "cada
+encaminhamento sem solução prolonga o atraso de renda".
+
+| ID | Etapa e camada | Fail point | Evidência | Gravidade |
 |---|---|---|---|---|
-| P1 | Qual é a árvore da URA (menu, autenticação, transbordo, protocolo)? | Ligação de teste com o roteiro da R15, sem dados pessoais | Andrei | Antes do exercício 4.1 |
-| P2 | Os atendentes são empregados da Caixa, terceirizados ou mistos? | Pedido de acesso à informação à Caixa (Fala.BR) | Andrei | Protocolar até 11/12/2026 |
-| P3 | Que sistemas o atendente consulta e o que pode fazer? | Pedido à Caixa (Fala.BR) | Andrei | Até 11/12/2026 |
-| P4 | Quantas ligações há e por quais motivos? | Pedido à Caixa (Fala.BR) | Andrei | Até 11/12/2026 |
-| P5 | Que unidade do MTE julga o recurso hoje? | Pedido ao MTE (Fala.BR) | Andrei | Até 11/12/2026 |
-| P6 | O 0800 recebe requerimento? | Ligação de teste | Andrei | Antes do exercício 4.1 |
-| P7 | O Decreto 13.135/2026 se aplica ao 0800? | Questão jurídica registrada | — | Fora do escopo do 3.1 |
-| P8 | Como é notificado quem pediu presencialmente e não usa o gov.br? | Pedido ao MTE (Fala.BR) | Andrei | Até 11/12/2026 |
+| FP1 | 1, suporte | Dupla digitação no Empregador Web e no eSocial gera divergências | [F] TCU, Acórdão 1.621/2026 | Alta |
+| FP2 | 2, ação do cidadão | Perda do prazo de 120 dias para requerer | [F] Res. 957, art. 41 | Crítica |
+| FP3 | 2, frontstage | Quem não usa o meio digital depende do atendimento presencial | [F] Res. 957, art. 5º, §2º | Alta |
+| FP4 | 3, backstage do MTE | Bloqueio ou indeferimento por divergência de dados | [F] TCU | Alta |
+| FP5 | 3, suporte | Notificação digital presumida válida em 5 dias, mesmo sem leitura | [F] Res. 957, art. 27, §4º | Alta |
+| FP6 | 4, backstage da Caixa | Parcela devolvida ao MTE por divergência de CPF, nome ou data de nascimento | [F] Contrato nº 07/2026, TR 5.3.5 | Alta |
+| FP7 | 4, suporte | Crédito em conta que o trabalhador não indicou; devolução ao FAT após 67 dias sem saque, com reemissão em até dois anos | [F] Contrato, TR 5.3.6.4; Res. 957, arts. 20 e 21 | Média |
+| FP8 | 5, frontstage | Atendimento humano só em horário limitado; a URA atende 24 horas | [F] página de atendimento da Caixa | Baixa |
+| **FP9** | 6, frontstage | **Central.** O 0800 é canal para acompanhar a parcela, e a orientação oficial para dúvidas de concessão e valor é procurar os canais do MTE: a causa do bloqueio não é resolvida na ligação | [F] perguntas frequentes da Caixa; [H] o que o atendente consulta e diz | Alta |
+| FP10 | 7, frontstage | Orientações diferentes entre canais, por falta de base de conhecimento única; o trabalhador é encaminhado de um lugar a outro | [F] TCU | Alta |
+| FP11 | 8, backstage do MTE | Recurso demorado e imprevisível | [F] TCU | Alta |
 
----
+**Por que o FP9 é o central.** É nele que a falha nascida nos bastidores (FP1, FP4 e FP6) aparece
+para o cidadão sem poder ser resolvida.
 
-## 7. Fontes principais (acesso em 04/12/2026)
+## 5. Passagens entre organizações (rodada 8)
 
-- Res. CODEFAT nº 957/2022 (arts. 5º, 8º, 12, 21, 27, 28, 40, 41, 64 e 65): https://www.legisweb.com.br/legislacao/?id=436595
-- gov.br, Cadastrar recurso relativo ao seguro-desemprego: https://www.gov.br/pt-br/servicos/cadastrar-recurso-relativo-ao-seguro-desemprego
-- Decreto nº 12.764/2025 (estrutura do MTE): https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2025/Decreto/D12764.htm
-- Decreto nº 13.135/2026 (SAC): https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/decreto/d13135.htm
-- Contrato MTE–Caixa nº 07/2026 e Termo de Referência: https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/licitacoes-e-contratos/pca/072026completo.pdf
-- Lei nº 14.075/2020 (Poupança Social Digital): https://www.planalto.gov.br/CCIVIL_03/_Ato2019-2022/2020/Lei/L14075.htm
-- Caixa, canais de atendimento e horários: https://www.caixa.gov.br/atendimento
-- Caixa, perguntas frequentes atuais do Seguro-Desemprego: https://www.caixa.gov.br/beneficios-trabalhador/seguro-desemprego/perguntas-frequentes/
-- Caixa, página antiga de perguntas frequentes: https://www.caixa.gov.br/beneficios-trabalhador/seguro-desemprego/Paginas/perguntas-frequentes.aspx
-- TCU, notícia do Acórdão 1.621/2026: https://portal.tcu.gov.br/imprensa/noticias/tribunal-avalia-servico-digital-de-seguro-desemprego-para-trabalhadores-formais
-- TCU, sumário executivo da auditoria: https://portal.tcu.gov.br/publicacoes-institucionais/sumario-executivo/auditoria-seguro-desemprego-emprega-brasil
-- STJ, Tema 1.136 (notícia): https://www.conjur.com.br/?p=332131
-- IJSN, boletim do Seguro-Desemprego, setembro de 2025: https://ijsn.es.gov.br/Media/IJSN/PublicacoesAnexos/boletins/Seguro_desemprego/Seguro%20Desemprego%20-%20Setembro%20de%202025.pdf
+| # | Passagem | O que passa | Evidência |
+|---|---|---|---|
+| 1 | Empregador → MTE | Dados do requerimento pelo Empregador Web e eventos pelo eSocial | [F] Res. 957, art. 40, §1º; TCU |
+| 2 | Trabalhador → MTE | Solicitação no gov.br, no aplicativo ou no Sine/SRT | [F] Res. 957, art. 5º |
+| 3 | MTE → Caixa; FAT → Caixa | Lotes semanais de parcelas, pagáveis a partir da primeira terça-feira; recursos para o pagamento | [F] Contrato, TR 5.3.4.1; Res. 957, art. 64 |
+| 4 | Caixa → trabalhador | Crédito ou saque | [F] |
+| 5 | Caixa → MTE; Caixa → Dataprev; Caixa → FAT | Parcelas devolvidas por divergência cadastral; arquivo diário dos pagamentos; parcelas não sacadas em 67 dias | [F] Contrato, TR 5.3.5 e 5.3.8.17; Res. 957, art. 21 |
+| 6 | **Caixa → trabalhador → MTE** | O encaminhamento do 0800. Não há passagem interna documentada: o caso não é transferido, e é o trabalhador quem leva o problema ao aplicativo, à Central 158 ou ao Sine | [F] orientação publicada; [I] ausência de transferência |
+| 7 | Trabalhador → MTE; MTE → trabalhador | Recurso; resultado no gov.br e no aplicativo | [F] Res. 957, arts. 27, 28 e 31 |
+
+Sobre a **Dataprev**: está documentado só que recebe da Caixa o arquivo diário de pagamentos. Que
+ela processa a habilitação é inferência.
+
+## 6. Fora do blueprint (rodada 9)
+
+- Modalidades empregado doméstico, trabalhador resgatado, pescador artesanal e bolsa de
+  qualificação.
+- SAC 0800 726 0101, ouvidorias e Fala.BR: são canais de reclamação, não etapas da jornada.
+- Justiça Federal: só como nó de saída depois do recurso negado na etapa 8.
+
+## 7. Fechamento da entrevista
+
+**Decisões tomadas**
+
+1. O blueprint serve para localizar a demanda por falha que chega ao 0800 (rodada 1).
+2. Oito etapas, nomeadas pela ação do cidadão, com dois pontos de desvio (rodada 2).
+3. Cada célula leva a marca [F], [I] ou [H] (rodada 3).
+4. A linha de visibilidade separa o que o trabalhador vê ou ouve do que é feito sem ele ver; o
+   empregador fica no frontstage só pelo contato (rodada 4).
+5. Backstage é quem age; suporte é o sistema, o contrato ou a norma (rodada 5).
+6. Onze fail points; o central é o FP9 (rodada 6).
+7. As etapas 5 e 6 continuam separadas, porque a URA e o atendente têm horários diferentes (rodada 9).
+
+**Premissas aceitas sem verificação**
+
+- O trabalhador liga para o 0800 quando a parcela não aparece [I].
+- Dentro da ligação há URA com opção de atendente, e o atendente repete a orientação publicada [H].
+- O atendente consulta só o sistema de pagamentos da Caixa [H].
+
+**Pendências** (ação que fecha cada uma, definida na rodada 9; responsável: o aluno)
+
+| ID | Pendência | Ação |
+|---|---|---|
+| P1 | Árvore da URA | Ligar para o 0800 726 0207 e transcrever a URA |
+| P2 | Vínculo do atendente | Pedido de acesso à informação à Caixa (o contrato admite subcontratar atendimento ao público) |
+| P3 | O que o atendente consulta | Pedido de acesso à informação à Caixa |
+| P4 | Volume e motivos das ligações | Pedido de acesso à informação à Caixa |
+| P5 | Unidade do MTE que julga o recurso | Pedido de acesso à informação ao MTE |
+| P6 | Roteiro do atendente | Pedido de acesso à informação à Caixa |
+| P7 | Decreto nº 13.135/2026 e o 0800 | Consulta à Secretaria Nacional do Consumidor |
+
+**Riscos**
+
+- O respondente aceitou todas as recomendações e, em mais de uma rodada, voltou a afirmar como fato o
+  que é hipótese; os reparos estão na transcrição. O blueprint segue as correções.
+- Enquanto P1, P3 e P6 estiverem abertas, as colunas 5 e 6 descrevem o canal pelo que a Caixa
+  publica, não pelo que acontece na ligação.
+
+## Fontes
+
+- `B_relatorio_assistente_v3.md`, `B_relatorio_auditoria_v2.md` e `C_grill_transcript.md`.
+- Res. CODEFAT nº 957/2022: https://www.normaslegais.com.br/legislacao/resolucao-codefat-957-2022.htm
+- Termo de Contrato MTE–Caixa nº 07/2026: https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/licitacoes-e-contratos/pca/072026completo.pdf
+- TCU, Acórdão 1.621/2026-Plenário: https://portal.tcu.gov.br/imprensa/noticias/tribunal-avalia-servico-digital-de-seguro-desemprego-para-trabalhadores-formais
+- Caixa, atendimento: https://www.caixa.gov.br/atendimento/Paginas/default.aspx
+- Caixa, perguntas frequentes do Seguro-Desemprego: https://www.caixa.gov.br/beneficios-trabalhador/seguro-desemprego/perguntas-frequentes/Paginas/default.aspx
+- gov.br, Solicitar o Seguro-Desemprego: https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego
